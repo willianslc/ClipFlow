@@ -9,9 +9,16 @@ app = Flask(__name__)
 PASTA_DOWNLOADS = "downloads"
 os.makedirs(PASTA_DOWNLOADS, exist_ok=True)
 
+
+def eh_link_valido(url):
+    dominios = ("instagram.com", "instagr.am", "x.com", "twitter.com")
+    return any(d in url.lower() for d in dominios)
+
+
 @app.route("/")
 def inicio():
     return send_from_directory(".", "index.html")
+
 
 @app.route("/api/buscar", methods=["POST"])
 def buscar_video():
@@ -21,10 +28,11 @@ def buscar_video():
     if not url:
         return jsonify({"erro": "Link vazio."}), 400
 
-    opcoes = {"quiet": True, "no_warnings": True}
+    if not eh_link_valido(url):
+        return jsonify({"erro": "Por enquanto, o ClipFlow suporta apenas links do Instagram e do X (Twitter)."}), 400
 
     try:
-        with yt_dlp.YoutubeDL(opcoes) as ydl:
+        with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True}) as ydl:
             info = ydl.extract_info(url, download=False)
 
         formatos = info.get("formats", [])
@@ -64,17 +72,17 @@ def buscar_video():
     except Exception as erro:
         return jsonify({"erro": f"Erro ao consultar vídeo: {str(erro)}"}), 500
 
+
 @app.route("/api/baixar")
 def baixar_video():
     url = request.args.get("url", "").strip()
     res = request.args.get("res", "best")
 
-    if not url:
-        return "Link inválido.", 400
+    if not url or not eh_link_valido(url):
+        return "Link inválido. Use um link do Instagram ou X (Twitter).", 400
 
     id_unico = str(uuid.uuid4())[:8]
     caminho_saida = os.path.join(PASTA_DOWNLOADS, f"video_{id_unico}.%(ext)s")
-
     ffmpeg_caminho = shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()
 
     opcoes = {
@@ -98,6 +106,7 @@ def baixar_video():
         return send_from_directory(PASTA_DOWNLOADS, nome_arquivo, as_attachment=True)
     except Exception as erro:
         return f"Erro ao baixar vídeo: {str(erro)}", 500
+
 
 if __name__ == "__main__":
     porta = int(os.environ.get("PORT", 5000))

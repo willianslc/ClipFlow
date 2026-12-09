@@ -1,0 +1,180 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #09090b;
+  background-image: radial-gradient(circle at top, rgba(59, 130, 246, 0.16), transparent 55%);
+  color: #f4f4f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px 20px;
+}
+.container {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.topo-logo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.logo-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.caixa {
+  background-color: #111114;
+  border: 1px solid #27272a;
+  padding: 32px 26px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  width: 100%;
+  text-align: center;
+}
+.subtitulo {
+  margin: 0 0 20px;
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #e4e4e7;
+}
+.redes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.redes span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e4e4e7;
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+.grupo-input {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.grupo-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  background-color: #18181b;
+  color: #f4f4f5;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.grupo-input input:focus {
+  border-color: #3b82f6;
+}
+.grupo-input input::placeholder {
+  color: #71717a;
+}
+button {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 16px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+button:hover:not(:disabled) {
+  background-color: #3b82f6;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-icone {
+  width: 46px;
+  flex-shrink: 0;
+  padding: 0;
+  background-color: #18181b;
+  color: #d4d4d8;
+  border: 1px solid #27272a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-icone:hover {
+  background-color: #27272a;
+  color: #ffffff;
+}
+#resultado {
+  margin-top: 22px;
+  font-size: 14px;
+}
+#tituloVideo {
+  color: #e4e4e7;
+  font-weight: 600;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+.aviso-escolha {
+  font-size: 13px;
+  color: #a1a1aa;
+  margin: 0 0 14px;
+}
+.erro {
+  color: #f87171;
+}
+.opcoes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.btn-opcao {
+  display: block;
+  padding: 14px;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #f4f4f5;
+  background-color: #18181b;
+  text-align: left;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+}
+.btn-opcao:hover {
+  border-color: #3b82f6;
+  background-color: #1e293b;
+  transform: translateY(-2px);
+}
+.btn-opcao strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.btn-opcao span {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+@media (max-width: 480px) {
+  .caixa {
+    padding: 24px 16px;
+  }
+  .subtitulo {
+    font-size: 16px;
+  }
+}

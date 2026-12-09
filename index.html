@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipFlow — Baixador de Vídeos MP4</title>
+  <link rel="icon" type="image/png" href="/static/img/favicon.png" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topo-logo">
+      <img src="/static/img/logo-clipflow.png" alt="ClipFlow" class="logo-img" />
+    </header>
+
+    <main class="caixa">
+      <h2 class="subtitulo">Cole o link do vídeo de uma das redes sociais abaixo para efetuar o download</h2>
+
+      <div class="redes">
+        <span>Instagram</span>
+        <span>X (Twitter)</span>
+        <span>Threads</span>
+      </div>
+
+      <div class="grupo-input">
+        <input type="text" id="linkInput" placeholder="https://..." />
+
+        <button type="button" class="btn-icone" onclick="colarLink()" title="Colar link" aria-label="Colar link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+          </svg>
+        </button>
+
+        <button type="button" class="btn-icone" onclick="limparCampo()" title="Limpar campo" aria-label="Limpar campo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <button id="btnBuscar" onclick="verificarLink()">Baixar</button>
+
+      <div id="resultado"></div>
+    </main>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
